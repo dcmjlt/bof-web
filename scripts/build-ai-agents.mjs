@@ -31,16 +31,16 @@ const AGENTS = [
   ["chargeback-agent", "Chargeback Agent", "Finance", "Handles chargebacks from the first notice to the dispute reply, with the evidence pulled from your order records.",
     ["Logs each chargeback the day it arrives", "Collects order, delivery and customer evidence", "Drafts the dispute reply in the format the bank needs", "Tracks deadlines and outcomes"],
     "Deciding to accept or fight a dispute"],
-  ["risk-agent", "Risk Agent", "Risk", "Reviews orders for fraud and runs customer KYC checks, learning from every outcome.",
+  ["risk-agent", "Risk Agent", "Risk and security", "Reviews orders for fraud and runs customer KYC checks, learning from every outcome.",
     ["Scores new orders against your risk rules", "Asks customers for KYC documents and checks them", "Passes, holds or flags orders with the reason", "Turns confirmed fraud into tested new rules"],
     "Changing the rules that block orders"],
-  ["order-agent", "Order Agent", "Orders", "Fixes order issues, refunds, fulfilment gaps and closure checks for online stores and booking sites.",
+  ["order-agent", "Order Agent", "Operations", "Fixes order issues, refunds, fulfilment gaps and closure checks for online stores and booking sites.",
     ["Finds orders stuck between payment and fulfilment", "Prepares refunds and supplier follow ups", "Checks every order is closed correctly", "Reports order gaps by cause"],
     "Approving refunds above your limit"],
   ["customer-service-agent", "Customer Service Agent", "Customer service", "Sends first replies to tickets, reviews chats and keeps your service KPIs and review moderation on track.",
     ["Drafts or sends first replies from your knowledge base", "Reviews agent chats for quality", "Tracks response and resolution KPIs", "Moderates product and store reviews"],
     "Complaints that need a person and goodwill offers"],
-  ["email-agent", "Email Agent", "Email", "Manages shared and personal mailboxes: sorts mail, files it and drafts the replies.",
+  ["email-agent", "Email Agent", "Coordination", "Manages shared and personal mailboxes: sorts mail, files it and drafts the replies.",
     ["Sorts each email as it arrives", "Drafts replies in your voice", "Routes mail to the right team or system", "Keeps inboxes at zero"],
     "Sending anything that commits the company"],
   ["hr-agent", "HR Agent", "People", "Answers the HR mailbox, prepares employee letters and keeps role automation running.",
@@ -52,21 +52,34 @@ const AGENTS = [
   ["merchandising-agent", "Merchandising Agent", "Marketing", "Keeps product listings complete and accurate, watches marketplace policy alerts and reports merchandising results.",
     ["Checks listings for missing or wrong content", "Picks up marketplace policy alerts", "Reports what each merchandising change did", "Flags low margin and pricing issues"],
     "Pricing and range decisions"],
-  ["affiliate-agent", "Affiliate Agent", "Affiliate", "Handles affiliate code requests, keeps offer coverage complete and checks partner compliance.",
+  ["affiliate-agent", "Affiliate Agent", "Sales and business development", "Handles affiliate code requests, keeps offer coverage complete and checks partner compliance.",
     ["Processes partner code requests", "Finds offers missing from your network", "Checks partners follow your terms", "Reports partner performance"],
     "Partner payments and commercial terms"],
-  ["engineering-agent", "Engineering Agent", "Engineering", "Merges code, prepares releases, writes engineering reports and keeps your AI platform up to date.",
+  ["engineering-agent", "Engineering Agent", "Technology", "Merges code, prepares releases, writes engineering reports and keeps your AI platform up to date.",
     ["Turns tickets into reviewed pull requests", "Prepares and checks releases", "Reports work in progress and blockers", "Keeps automations and connectors running"],
     "Production releases that need sign off"],
   ["assistant-agent", "Assistant Agent", "Coordination", "Your assistant: takes requests, keeps your decision list short and runs the AI task queue for your team.",
     ["Turns requests into tasks with an owner and date", "Brings you decisions one at a time", "Runs scheduled task hubs", "Hands work to the right agent"],
     "Your decisions"],
-  ["real-estate-agent", "Real Estate Agent", "Property", "Keeps tenancies, rent due, payments received and owner payouts up to date in your accounts, and flags anything late.",
+  ["real-estate-agent", "Real Estate Agent", "Operations", "Keeps tenancies, rent due, payments received and owner payouts up to date in your accounts, and flags anything late.",
     ["Tracks every tenancy and renewal date", "Matches rent received to rent due", "Prepares owner payouts and statements", "Flags late or short payments"],
     "Releasing payouts and lease decisions"],
+  ["business-development-agent", "Business Development Agent", "Sales and business development", "Screens new leads, keeps your CRM up to date, follows up every open deal and prepares proposals and quotes.", ["Screens each new lead against your ideal customer", "Researches companies and contacts and fills the CRM", "Moves deals to the right stage from the latest reply", "Drafts follow ups on the last email in the thread", "Prepares proposals and quotations from your price list"], "Sending proposals, agreeing prices and signing deals"],
+  ["legal-agent", "Legal Agent", "Legal and compliance", "Drafts agreements from your templates, reviews incoming contracts against your playbook and tracks every signature and renewal.", ["Drafts agreements from your templates", "Reviews incoming contracts clause by clause against your playbook", "Checks names, dates and amounts before handover", "Tracks signatures and files signed copies", "Adds renewal and notice dates to your register"], "Signing, accepting terms and legal opinions"],
+  ["compliance-agent", "Compliance Agent", "Legal and compliance", "Keeps a register of every licence, filing and renewal, and makes sure each one is done before it is due.", ["Keeps every licence, filing and renewal in one register", "Checks official sources for changed requirements", "Prepares filing and renewal packs before the due date", "Reminds the owner and records the outcome", "Reports anything overdue or at risk"], "Filing, paying fees and signing declarations"],
+  ["security-agent", "Security Agent", "Risk and security", "Handles security incidents, joiner and leaver access, access reviews and allowlisting requests.", ["Contains incidents by blocking the user, key or address", "Records each incident with its evidence and fix", "Removes every access when someone leaves", "Runs access reviews and flags excess access", "Checks and processes allowlisting requests"], "Access changes outside your runbook and any public disclosure"],
+  ["qa-agent", "Quality Assurance Agent", "Operations", "Checks the work of people and other agents against each process, finds what was missed and fixes the cause.", ["Samples completed work against its process", "Checks service KPIs against your targets", "Checks every shift and task list was completed", "Fixes the process when a step is missing or unclear", "Reports issues only, with the fix"], "Staff performance and pay decisions"],
+  ["paid-media-agent", "Paid Media Agent", "Marketing", "Reports ad spend against orders and real profit, and flags campaigns that lose money.", ["Pulls spend and conversions from your ad platforms", "Matches conversions to paid orders and real profit", "Reports profit by campaign, losers first", "Checks agency reports against the source figures", "Suggests budget moves with the numbers"], "Budget changes and launching or pausing campaigns"],
+  ["email-marketing-agent", "Email Marketing Agent", "Marketing", "Plans and builds email campaigns, keeps your lists clean and watches deliverability.", ["Builds campaigns from your calendar and brand", "Segments lists and removes bounces and unsubscribes", "Tests links and rendering before sending", "Reports opens, clicks and revenue per campaign", "Flags spam complaints and reputation drops"], "Sending to customers and adding new list sources"],
+  ["content-agent", "Content Agent", "Marketing", "Writes briefs, drafts and updates for blogs and pages, then checks them before publishing.", ["Picks topics from your keyword plan", "Writes the brief, then the draft in your voice", "Checks facts, links and on-page SEO", "Prepares the post as a draft in your CMS", "Refreshes old posts that lose traffic"], "Publishing"],
+  ["knowledge-base-agent", "Knowledge Base Agent", "Customer service", "Turns real customer chats into approved answers for your chat bot and support team.", ["Finds questions your chat bot could not answer", "Drafts answers from your policies and past resolutions", "Sends new answers for approval", "Adds approved answers to your knowledge base", "Reports the share of chats the bot answers"], "Approving new answers and policy changes"],
+  ["payroll-agent", "Payroll Agent", "People", "Prepares the monthly payroll: hours, deductions, payslips and the bank upload file.", ["Collects hours, leave and deductions", "Calculates pay and lists every change from last month", "Prepares payslips and the bank upload file", "Reconciles the payroll total to the bank file", "Files the payroll records"], "Approving and releasing salary payments"],
+  ["admin-agent", "Administration Agent", "Operations", "Runs company administration: the admin mailbox, company documents, quotes and time reports.", ["Answers requests for licences, certificates and letters", "Routes invoices and payment mail to accounts", "Reviews quotations against past prices", "Prepares monthly time distribution reports", "Keeps company records current"], "Signing, paying and choosing vendors"],
+  ["supplier-agent", "Supplier Agent", "Operations", "Onboards suppliers, keeps their integrations and balances healthy and chases supplier issues.", ["Onboards suppliers with contacts, contract and payment details", "Checks supplier integrations and security settings", "Watches prepaid balances and requests top ups", "Chases supplier issues until resolved", "Reports supplier performance"], "Paying suppliers and contract terms"],
+  ["digital-transformation-agent", "Digital Transformation Agent", "Technology", "Maps your processes, sets up the tools and AI that run them, and reports usage.", ["Maps each process and where its data lives", "Sets up tools, connectors and AI jobs", "Logs every session and decision", "Prepares the monthly usage statement", "Plans the next processes to move to AI"], "Scope, price and sign off"],
 ];
 
-const TITLES = {"accounts-agent": "AI Accounts Agent for Bookkeeping and Month End", "tax-agent": "AI Tax Agent for Tax Planning and Compliance", "chargeback-agent": "AI Chargeback Agent for Dispute Replies", "risk-agent": "AI Fraud and KYC Review Agent", "order-agent": "AI Order Management Agent for Online Stores", "customer-service-agent": "AI Customer Service Agent for Tickets and Chat", "email-agent": "AI Email Agent for Shared Mailboxes", "hr-agent": "AI HR Agent for HR Mailbox and Letters", "seo-agent": "AI SEO Agent for Site Audits and Fixes", "merchandising-agent": "AI Merchandising Agent for Product Listings", "affiliate-agent": "AI Affiliate Agent for Partner Programmes", "engineering-agent": "AI Engineering Agent for Releases and Code", "assistant-agent": "AI Executive Assistant Agent", "real-estate-agent": "AI Real Estate Agent for Rent and Tenancies"};
+const TITLES = {"accounts-agent": "AI Accounts Agent for Bookkeeping and Month End", "tax-agent": "AI Tax Agent for Tax Planning and Compliance", "chargeback-agent": "AI Chargeback Agent for Dispute Replies", "risk-agent": "AI Fraud and KYC Review Agent", "order-agent": "AI Order Management Agent for Online Stores", "customer-service-agent": "AI Customer Service Agent for Tickets and Chat", "email-agent": "AI Email Agent for Shared Mailboxes", "hr-agent": "AI HR Agent for HR Mailbox and Letters", "seo-agent": "AI SEO Agent for Site Audits and Fixes", "merchandising-agent": "AI Merchandising Agent for Product Listings", "affiliate-agent": "AI Affiliate Agent for Partner Programmes", "engineering-agent": "AI Engineering Agent for Releases and Code", "assistant-agent": "AI Executive Assistant Agent", "real-estate-agent": "AI Real Estate Agent for Rent and Tenancies", "business-development-agent": "AI Business Development Agent for Leads and CRM", "legal-agent": "AI Legal Agent for Contract Drafting and Review", "compliance-agent": "AI Compliance Agent for Filings and Renewals", "security-agent": "AI Security Agent for Incidents and Access Control", "qa-agent": "AI Quality Assurance Agent for Back Office Work", "paid-media-agent": "AI Paid Media Agent for Ad Spend and Profit", "email-marketing-agent": "AI Email Marketing Agent for Campaigns and Lists", "content-agent": "AI Content Agent for Blogs and SEO Pages", "knowledge-base-agent": "AI Knowledge Base Agent for Chat Bots", "payroll-agent": "AI Payroll Agent for Monthly Payroll", "admin-agent": "AI Administration Agent for Company Admin", "supplier-agent": "AI Supplier Management Agent", "digital-transformation-agent": "AI Digital Transformation Agent"};
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const ld = (o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`;
 const crumbs = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
@@ -124,10 +137,16 @@ const cta = `<div class="cta-row">
       </div>`;
 
 // Catalogue
-const cards = AGENTS.map(([s, n, , sum]) => `          <li><a class="dir-card" href="/ai-agents/${s}/"><b>${esc(n)}</b><span class="d">${esc(sum)}</span></a></li>`).join("\n");
+const DEPTS = ["Finance", "Sales and business development", "Marketing", "Customer service", "Operations", "People", "Legal and compliance", "Risk and security", "Technology", "Coordination"];
+const cards = DEPTS.map((d) => `      <div class="dir-group">
+        <p class="dir-label">${esc(d)}</p>
+        <ul class="dir-grid">
+${AGENTS.filter((a) => a[2] === d).map(([s, n, , sum]) => `          <li><a class="dir-card" href="/ai-agents/${s}/"><b>${esc(n)}</b><span class="d">${esc(sum)}</span></a></li>`).join("\n")}
+        </ul>
+      </div>`).join("\n");
 out("ai-agents", page({
   path: "/ai-agents/", title: "AI Agents for Back Office Work | Back Office Factory",
-  desc: `${AGENTS.length} ready-built AI agents for accounts, tax, orders, customer service, HR, SEO and more. Connect them to Claude, ChatGPT or Grok with one connector.`,
+  desc: `${AGENTS.length} ready-built AI agents for finance, sales, marketing, operations, HR, legal and more. Connect them to Claude, ChatGPT or Grok with one connector.`,
   crumb: [["Home", "/"], ["AI agents", "/ai-agents/"]],
   schema: [org, { "@type": "ItemList", name: "Back Office Factory AI agents", itemListElement: AGENTS.map(([s, n], i) => ({ "@type": "ListItem", position: i + 1, name: n, url: `${SITE}/ai-agents/${s}/` })) }],
   body: `
@@ -148,11 +167,7 @@ out("ai-agents", page({
     <div class="wrap">
       <p class="eyebrow">The agents</p>
       <h2 class="sec-h" id="list-h" style="max-width:24ch">Pick the work. The agent already knows the steps.</h2>
-      <div class="dir-group">
-        <ul class="dir-grid">
 ${cards}
-        </ul>
-      </div>
     </div>
   </section>
 
@@ -180,7 +195,7 @@ for (const [s, n, cat, sum, does, keep] of AGENTS) {
     schema: [org, { "@type": "Service", "@id": `${SITE}/ai-agents/${s}/#service`, name: n, serviceType: `AI agent, ${cat}`, description: sum, provider: { "@id": SITE + "/#organization" }, url: `${SITE}/ai-agents/${s}/` }],
     body: `
     <header class="hero">
-      <span class="pill">${esc(cat)}</span>
+      <span class="pill"><a href="/ai-agents/#list-h">${esc(cat)}</a></span>
       <h1>${esc(TITLES[s])}</h1>
       <p class="sub">${esc(sum)}</p>
       ${cta}
