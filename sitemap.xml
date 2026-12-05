@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 36 URLs — all indexable (index,follow). Legal pages (privacy/terms/cookies)
-     are omitted because they remain noindex. Updated 2026-06-20.
+<!-- 52 URLs — all indexable (index,follow). Legal pages (privacy/terms/cookies)
+     are omitted because they remain noindex. Updated 2026-12-05.
      Submit to Search Console: https://search.google.com/search-console (BOF property). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://backofficefactory.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
@@ -44,4 +44,21 @@
   <url><loc>https://backofficefactory.com/compare/vs-va-agency/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://backofficefactory.com/compare/vs-ai-tool/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
+
+  <url><loc>https://backofficefactory.com/ai-agents/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/setup/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/accounts-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/tax-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/chargeback-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/risk-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/order-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/customer-service-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/email-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/hr-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/seo-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/merchandising-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/affiliate-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/engineering-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/assistant-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://backofficefactory.com/ai-agents/real-estate-agent/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
