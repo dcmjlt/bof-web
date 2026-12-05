@@ -1,0 +1,6 @@
+// Static site on Cloudflare Workers (bof-web). Same as the live deploy: static assets only.
+{
+  "name": "bof-web",
+  "compatibility_date": "2026-06-19",
+  "assets": { "directory": "." }
+}
