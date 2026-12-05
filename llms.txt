@@ -8,6 +8,7 @@ Back Office Factory (backofficefactory.com) gives founders of growing digital, e
 
 - [Home](https://backofficefactory.com/): Scale your business without scaling your headcount — people and AI agents handle bookkeeping, support, payroll and orders, by the job or by the hour.
 - [About](https://backofficefactory.com/about/): How BOF built the operation running our own digital businesses since 2006, then opened it to other founders.
+- [AI agents](https://backofficefactory.com/ai-agents/): Ready-built AI agents (accounts, tax, orders, customer service, HR, SEO and more) that run in Claude, ChatGPT or Grok through one connector, BOF - Back Office Factory, at https://mcp.backofficefactory.com/mcp. Setup: https://backofficefactory.com/ai-agents/setup/
 - [AI back office](https://backofficefactory.com/ai-back-office/): An AI back-office team for growing digital businesses — people for the judgement, AI agents for the volume, one workflow.
 
 ## Services

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Up BOF AI Agents in Claude, ChatGPT or Grok</title>
+<meta name="description" content="Connect every Back Office Factory AI agent to Claude, ChatGPT or Grok with one connector: https://mcp.backofficefactory.com/mcp. Steps for each assistant.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://backofficefactory.com/ai-agents/setup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Back Office Factory">
+<meta property="og:url" content="https://backofficefactory.com/ai-agents/setup/">
+<meta property="og:title" content="Set Up BOF AI Agents in Claude, ChatGPT or Grok">
+<meta property="og:description" content="Connect every Back Office Factory AI agent to Claude, ChatGPT or Grok with one connector: https://mcp.backofficefactory.com/mcp. Steps for each assistant.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://backofficefactory.com/assets/og/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://backofficefactory.com/assets/og/social-card.png">
+<meta name="twitter:title" content="Set Up BOF AI Agents in Claude, ChatGPT or Grok">
+<meta name="twitter:description" content="Connect every Back Office Factory AI agent to Claude, ChatGPT or Grok with one connector: https://mcp.backofficefactory.com/mcp. Steps for each assistant.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://backofficefactory.com/#organization",
+      "name": "Back Office Factory",
+      "url": "https://backofficefactory.com/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Set up Back Office Factory AI agents",
+      "step": [
+        {
+          "@type": "HowToSection",
+          "name": "Claude",
+          "itemListElement": [
+            {
+              "@type": "HowToStep",
+              "text": "In Claude, open Settings, then Connectors, then Add custom connector."
+            },
+            {
+              "@type": "HowToStep",
+              "text": "Name: BOF - Back Office Factory. URL: https://mcp.backofficefactory.com/mcp"
+            },
+            {
+              "@type": "HowToStep",
+              "text": "Sign in with your company email and the code you receive."
+            },
+            {
+              "@type": "HowToStep",
+              "text": "In Settings, add this line to your personal preferences: Before any work, use BOF - Back Office Factory to pick the agent for the task."
+            }
+          ]
+        },
+        {
+          "@type": "HowToSection",
+          "name": "ChatGPT",
+          "itemListElement": [
+            {
+              "@type": "HowToStep",
+              "text": "In ChatGPT on the web, open Settings, then Apps and Connectors, then Advanced, and turn on Developer mode. On a Business or Enterprise plan your workspace admin turns it on first."
+            },
+            {
+              "@type": "HowToStep",
+              "text": "Create a connector. Name: BOF - Back Office Factory. URL: https://mcp.backofficefactory.com/mcp. Authentication: OAuth."
+            },
+            {
+              "@type": "HowToStep",
+              "text": "Sign in with your company email and the code you receive."
+            },
+            {
+              "@type": "HowToStep",
+              "text": "In Settings, Personalisation, add this line to your custom instructions: Before any work, use BOF - Back Office Factory to pick the agent for the task."
+            }
+          ]
+        },
+        {
+          "@type": "HowToSection",
+          "name": "Grok",
+          "itemListElement": [
+            {
+              "@type": "HowToStep",
+              "text": "Go to grok.com/connectors. On Grok Business your team admin adds it once for the team."
+            },
+            {
+              "@type": "HowToStep",
+              "text": "Click New Connector, then Custom. Name: BOF - Back Office Factory. URL: https://mcp.backofficefactory.com/mcp"
+            },
+            {
+              "@type": "HowToStep",
+              "text": "Sign in with your company email and the code you receive."
+            },
+            {
+              "@type": "HowToStep",
+              "text": "Add this line to your custom instructions: Before any work, use BOF - Back Office Factory to pick the agent for the task."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://backofficefactory.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI agents",
+          "item": "https://backofficefactory.com/ai-agents/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Setup",
+          "item": "https://backofficefactory.com/ai-agents/setup/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cabinet-grotesk-800.woff2" crossorigin>
+<!-- Webfonts: Cabinet Grotesk self-hosted (font-display:optional, no swap CLS).
+     DM Sans via Google Fonts (display=optional honored upstream). -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=optional">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=optional" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=optional">
+</noscript>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="nav-shell" id="navShell">
+  <div class="wrap">
+    <nav aria-label="Primary">
+      <a class="logo" href="/" aria-label="Back Office Factory home">
+        <img class="mark" src="/assets/primary-icon.svg" alt="" width="42" height="42">
+        <img class="wordmark" src="/assets/primary-wordmark.svg" alt="Back Office Factory">
+      </a>
+      <div class="navlinks">
+        <a href="/#workforce">One workforce</a>
+        <a href="/#how">How it works</a>
+        <div class="has-sub">
+          <button type="button" class="sub-trigger" aria-haspopup="true" aria-expanded="false">Services
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="submenu">
+            <a href="/services/customer-support/">Customer support</a>
+            <a href="/services/finance-and-accounting/">Finance &amp; accounting</a>
+            <a href="/services/back-office-automation/">Back-office automation</a>
+            <a href="/services/ai-automation/">AI automation</a>
+            <a href="/services/digital-transformation/">Digital transformation</a>
+            <a href="/services/" class="sub-all">Explore all services</a>
+          </div>
+        </div>
+        <div class="has-sub">
+          <button type="button" class="sub-trigger" aria-haspopup="true" aria-expanded="false">Hire a role
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="submenu">
+            <a href="/hire/data-entry-specialist/">Data entry specialist</a>
+            <a href="/hire/accounts-specialist/">Accounts specialist</a>
+            <a href="/hire/virtual-assistant/">Virtual assistant</a>
+            <a href="/hire/customer-support-specialist/">Customer support specialist</a>
+            <a href="/hire/ecommerce-support-specialist/">Ecommerce support specialist</a>
+            <a href="/services/" class="sub-all">Explore all roles</a>
+          </div>
+        </div>
+        <a href="/ai-agents/">AI agents</a>
+        <a href="/#faq">FAQs</a>
+      </div>
+      <div class="nav-cta">
+        <a href="/?src=ai-agents#estimate" class="btn btn-primary btn-sm">Get started</a>
+        <details class="mobile">
+          <summary aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" aria-hidden="true"><path class="bar-h" d="M3 6h18M3 12h18M3 18h18"/><path class="bar-x" d="M6 6l12 12M18 6l-12 12"/></svg>
+          </summary>
+          <div class="menu">
+            <a href="/#workforce">One workforce</a>
+            <a href="/#how">How it works</a>
+            <details class="m-sub">
+              <summary>Services
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="m-sublist">
+                <a href="/services/customer-support/">Customer support</a>
+                <a href="/services/finance-and-accounting/">Finance &amp; accounting</a>
+                <a href="/services/back-office-automation/">Back-office automation</a>
+                <a href="/services/ai-automation/">AI automation</a>
+                <a href="/services/digital-transformation/">Digital transformation</a>
+                <a href="/services/">Explore all services</a>
+              </div>
+            </details>
+            <details class="m-sub">
+              <summary>Hire a role
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="m-sublist">
+                <a href="/hire/data-entry-specialist/">Data entry specialist</a>
+                <a href="/hire/accounts-specialist/">Accounts specialist</a>
+                <a href="/hire/virtual-assistant/">Virtual assistant</a>
+                <a href="/hire/customer-support-specialist/">Customer support specialist</a>
+                <a href="/hire/ecommerce-support-specialist/">Ecommerce support specialist</a>
+                <a href="/services/">Explore all roles</a>
+              </div>
+            </details>
+            <a href="/ai-agents/">AI agents</a>
+            <a href="/#faq">FAQs</a>
+            <a href="/?src=ai-agents#estimate" class="btn btn-primary">Only pay if you&rsquo;re happy
+              <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </details>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li><a href="/ai-agents/">AI agents</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li aria-current="page">Setup</li>
+      </ol>
+    </nav>
+
+    <header class="hero">
+      <span class="pill">Setup</span>
+      <h1>Set up BOF AI agents in Claude, ChatGPT or Grok.</h1>
+      <p class="sub">One connector gives your assistant every agent. Setup takes about five minutes per person.</p>
+      <dl class="meta">
+        <div><dt>Connector name</dt><dd>BOF - Back Office Factory</dd></div>
+        <div><dt>Connector URL</dt><dd><code>https://mcp.backofficefactory.com/mcp</code></dd></div>
+        <div><dt>Sign in</dt><dd>your company email and a one-time code</dd></div>
+      </dl>
+    </header>
+  </div>
+
+  <section aria-labelledby="before-h">
+    <div class="wrap">
+      <p class="eyebrow">Before you start</p>
+      <h2 class="sec-h" id="before-h" style="max-width:24ch">Two things first.</h2>
+      <ul class="svc">
+        <li><span class="mk" aria-hidden="true">&check;</span><span><b>A paid assistant account per person</b><span class="d">Claude Pro or higher, a ChatGPT plan with developer mode, or a paid Grok plan, created with the company email.</span></span></li>
+        <li><span class="mk" aria-hidden="true">&check;</span><span><b>Your company set up by us</b><span class="d">We add your company and email domain. <a href="/?src=ai-agents-setup#estimate">Get started</a> if we have not yet.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="claude-h">
+    <div class="wrap">
+      <p class="eyebrow">Claude</p>
+      <h2 class="sec-h" id="claude-h" style="max-width:24ch">Connect Claude.</h2>
+      <div class="steps">
+        <div class="step"><h3>Step 1</h3><p>In Claude, open Settings, then Connectors, then Add custom connector.</p></div>
+        <div class="step"><h3>Step 2</h3><p>Name: <b>BOF - Back Office Factory</b>. URL: <code>https://mcp.backofficefactory.com/mcp</code></p></div>
+        <div class="step"><h3>Step 3</h3><p>Sign in with your company email and the code you receive.</p></div>
+        <div class="step"><h3>Step 4</h3><p>In Settings, add this line to your personal preferences: <i>Before any work, use BOF - Back Office Factory to pick the agent for the task.</i></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="chatgpt-h">
+    <div class="wrap">
+      <p class="eyebrow">ChatGPT</p>
+      <h2 class="sec-h" id="chatgpt-h" style="max-width:24ch">Connect ChatGPT.</h2>
+      <div class="steps">
+        <div class="step"><h3>Step 1</h3><p>In ChatGPT on the web, open Settings, then Apps and Connectors, then Advanced, and turn on Developer mode. On a Business or Enterprise plan your workspace admin turns it on first.</p></div>
+        <div class="step"><h3>Step 2</h3><p>Create a connector. Name: <b>BOF - Back Office Factory</b>. URL: <code>https://mcp.backofficefactory.com/mcp</code>. Authentication: OAuth.</p></div>
+        <div class="step"><h3>Step 3</h3><p>Sign in with your company email and the code you receive.</p></div>
+        <div class="step"><h3>Step 4</h3><p>In Settings, Personalisation, add this line to your custom instructions: <i>Before any work, use BOF - Back Office Factory to pick the agent for the task.</i></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="grok-h">
+    <div class="wrap">
+      <p class="eyebrow">Grok</p>
+      <h2 class="sec-h" id="grok-h" style="max-width:24ch">Connect Grok.</h2>
+      <div class="steps">
+        <div class="step"><h3>Step 1</h3><p>Go to grok.com/connectors. On Grok Business your team admin adds it once for the team.</p></div>
+        <div class="step"><h3>Step 2</h3><p>Click New Connector, then Custom. Name: <b>BOF - Back Office Factory</b>. URL: <code>https://mcp.backofficefactory.com/mcp</code></p></div>
+        <div class="step"><h3>Step 3</h3><p>Sign in with your company email and the code you receive.</p></div>
+        <div class="step"><h3>Step 4</h3><p>Add this line to your custom instructions: <i>Before any work, use BOF - Back Office Factory to pick the agent for the task.</i></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="use-h">
+    <div class="wrap">
+      <p class="eyebrow">Everyday use</p>
+      <h2 class="sec-h" id="use-h" style="max-width:24ch">What to say to your assistant.</h2>
+      <ul class="svc">
+        <li><span class="mk" aria-hidden="true">&check;</span><span><b>What can Back Office Factory do?</b><span class="d">Lists every agent and whether it is ready for you.</span></span></li>
+        <li><span class="mk" aria-hidden="true">&check;</span><span><b>Add a Back Office Factory task</b><span class="d">Queues work for your scheduled AI workers.</span></span></li>
+        <li><span class="mk" aria-hidden="true">&check;</span><span><b>Show my Back Office Factory decisions</b><span class="d">Shows what needs your decision, one at a time.</span></span></li>
+        <li><span class="mk" aria-hidden="true">&check;</span><span><b>AI workers</b><span class="d">Connect a second account the same way and give it one scheduled task: <i>Every day at 09:00, take the next Back Office Factory task and do it, until none are left.</i></span></span></li>
+      </ul>
+      <p class="deck" style="margin-top:24px"><a href="/ai-agents/">See all 14 agents &rarr;</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer aria-labelledby="footer-h">
+  <h2 class="vh" id="footer-h">Back Office Factory</h2>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="logo">
+          <img class="mark" src="/assets/secondary-icon.svg" alt="" width="42" height="42"> <img class="wordmark" src="/assets/secondary-wordmark.svg" alt="Back Office Factory">
+        </span>
+        <p>The back office that runs your growing digital business, including our own.
+          People and AI agents, on one workflow, hired by the job or by the hour.</p>
+      </div>
+    </div>
+    <nav class="foot-dir" aria-label="Footer">
+      <div>
+        <details open>
+          <summary><h3>Company</h3></summary>
+          <ul>
+            <li><a href="/#workforce">One workforce</a></li>
+            <li><a href="/#proof">Why us</a></li>
+            <li><a href="/#how">How it works</a></li>
+            <li><a href="/#faq">FAQs</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/about/#offices">Offices</a></li>
+            <li><a href="/?src=ai-agents#estimate">Get started</a></li>
+          </ul>
+        </details>
+      </div>
+      <div>
+        <details open>
+          <summary><h3>Services</h3></summary>
+          <ul>
+            <li><a href="/services/customer-support/">Customer support</a></li>
+            <li><a href="/services/finance-and-accounting/">Finance &amp; accounting</a></li>
+            <li><a href="/services/back-office-automation/">Back-office automation</a></li>
+            <li><a href="/services/ai-automation/">AI automation</a></li>
+            <li><a href="/services/digital-transformation/">Digital transformation</a></li>
+            <li><a href="/services/">Explore all services</a></li>
+          </ul>
+        </details>
+      </div>
+      <div>
+        <details open>
+          <summary><h3>Hire a role</h3></summary>
+          <ul>
+            <li><a href="/hire/data-entry-specialist/">Data entry specialist</a></li>
+            <li><a href="/hire/accounts-specialist/">Accounts specialist</a></li>
+            <li><a href="/hire/virtual-assistant/">Virtual assistant</a></li>
+            <li><a href="/hire/customer-support-specialist/">Customer support specialist</a></li>
+            <li><a href="/hire/ecommerce-support-specialist/">Ecommerce support specialist</a></li>
+            <li><a href="/services/">Explore all roles</a></li>
+          </ul>
+        </details>
+      </div>
+    </nav>
+    <div class="foot-base">
+      <span>&copy; 2026 Back Office Factory. Operating since 2006, battle-tested, not a startup experiment.</span>
+      <span class="foot-legal"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/cookies.html">Cookie Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var shell=document.getElementById('navShell');
+    var tick=false;
+    function upd(){shell.dataset.stuck=window.scrollY>8;tick=false;}
+    addEventListener('scroll',function(){
+      if(!tick){requestAnimationFrame(upd);tick=true;}
+    },{passive:true});
+    upd();
+    var m=document.querySelector('.mobile');
+    if(m){m.addEventListener('click',function(e){
+      if(e.target.closest('a')) m.removeAttribute('open');
+    });}
+    var fd=document.querySelectorAll('.foot-dir details');
+    function footSync(){var mob=matchMedia('(max-width:760px)').matches;
+      fd.forEach(function(x){x.open=!mob;});}
+    footSync();addEventListener('resize',footSync,{passive:true});
+
+    // Dropdown triggers: reflect open/closed state for assistive tech (CSS drives the visual).
+    document.querySelectorAll('.has-sub').forEach(function(hs){
+      var t=hs.querySelector('.sub-trigger'); if(!t) return;
+      function set(v){t.setAttribute('aria-expanded',v?'true':'false');}
+      hs.addEventListener('mouseenter',function(){set(true);});
+      hs.addEventListener('mouseleave',function(){if(!hs.contains(document.activeElement))set(false);});
+      hs.addEventListener('focusin',function(){set(true);});
+      hs.addEventListener('focusout',function(e){if(!hs.contains(e.relatedTarget))set(false);});
+    });
+  })();
+</script>
+
+</body>
+</html>
