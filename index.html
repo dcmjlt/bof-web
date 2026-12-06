@@ -1040,7 +1040,7 @@
       <div class="steps">
         <div class="step">
           <h3>Tell us what you need</h3>
-          <p>Just your name, email and website, and optionally what needs running.</p>
+          <p>Your name, business name and email. You can also share your website and what needs running.</p>
         </div>
         <div class="step">
           <h3>A quick kickoff call</h3>
@@ -1244,10 +1244,10 @@
             </div>
 
             <div class="field">
-              <label for="website">Business website</label>
-              <input id="website" name="website" type="url" required autocomplete="url"
+              <label for="website">Business website (optional)</label>
+              <input id="website" name="website" type="url" autocomplete="url"
                      inputmode="url" aria-describedby="website-err"
-                     placeholder="yourbusiness.com">
+                     placeholder="https://yourbusiness.com">
               <p class="err" id="website-err" role="alert" hidden></p>
             </div>
 
@@ -1417,8 +1417,16 @@
        ok:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());},
        msg:'Enter a valid email so we can reach you to schedule your call.'},
       {id:'website',
-       ok:function(v){return /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(v.trim());},
-       msg:'Enter your business website, for example yourbusiness.com'}
+       ok:function(value){
+         var v=value.trim();
+         if(!v) return true;
+         if(!/^https?:\/\/[^/]/i.test(v) || /[\s\\]/.test(v)) return false;
+         try {
+           var url=new URL(v);
+           return Boolean(url.hostname) && !url.username && !url.password;
+         } catch { return false; }
+       },
+       msg:'Enter one business URL starting with https:// or http://, or leave it blank.'}
     ];
     var submitted=false;
 
