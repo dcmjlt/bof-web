@@ -1260,7 +1260,10 @@
                 placeholder="Bookkeeping, customer support, order processing. A sentence is plenty."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary">Submit request
+            <div id="trial-verification"></div>
+            <p id="trial-status" role="status"></p>
+            <noscript>Please enable JavaScript to verify and submit this request.</noscript>
+            <button type="submit" disabled class="btn btn-primary">Submit request
               <span aria-hidden="true">&rarr;</span></button>
             <p class="fineprint">We use this only to set up your trial and reply once. No
               lists, no spam. See our <a href="/privacy.html">privacy policy</a>.</p>
@@ -1453,6 +1456,34 @@
       });
     });
 
+    var button=form.querySelector('button[type=submit]');
+    var buttonLabel=button.innerHTML;
+    var status=document.getElementById('trial-status');
+    var widget;
+    function verificationError(){
+      button.disabled=true;
+      status.textContent='Verification unavailable. Reload this page to try again.';
+    }
+    fetch(form.action+'/challenge').then(function(response){
+      if(!response.ok) throw new Error();
+      return response.json();
+    }).then(function(config){
+      var script=document.createElement('script');
+      script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.onerror=verificationError;
+      script.onload=function(){
+        window.turnstile.ready(function(){
+          widget=window.turnstile.render('#trial-verification',{
+            sitekey:config.siteKey, action:'bof_trial',
+            callback:function(){button.disabled=false;status.textContent='';},
+            'expired-callback':function(){button.disabled=true;},
+            'error-callback':verificationError
+          });
+        });
+      };
+      document.head.appendChild(script);
+    }).catch(verificationError);
+
     form.addEventListener('submit',function(e){
       e.preventDefault();
       submitted=true;
@@ -1471,30 +1502,18 @@
       btn.disabled=true;
       btn.innerHTML='<span class="btn-spinner" aria-hidden="true"></span><span>Sending&hellip;</span>';
 
-      // Show the confirmation exactly once, whether the network replies or the
-      // bad-wifi safety net below fires first.
-      var confirmed=false;
-      function confirmSent(){
-        if(confirmed) return;
-        confirmed=true;
-        box.dataset.sent='true';
-        var done=box.querySelector('.trial-form-done');
-        done.focus();
-        var smooth=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-        box.scrollIntoView({behavior:smooth?'smooth':'auto',block:'center'});
-      }
-      // Bad-wifi safety net: confirm within 15s even if the POST hasn't settled.
-      // The request is not aborted; it keeps sending in the background, so the
-      // lead still lands. Tune this one constant if needed.
-      var safety=setTimeout(confirmSent,15000);
-
-      // POST to https://user.dcm-inc.com/backoffice_factory
-      // Accept JSON so the function returns { ok: true } instead of HTML.
-      fetch('https://user.dcm-inc.com/backoffice_factory',{method:'POST',
+      fetch(form.action,{method:'POST',
         headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},
-        body:data})
-        .catch(function(){/* still confirm; ops alarms on failed submit POST */})
-        .finally(function(){ clearTimeout(safety); confirmSent(); });
+        body:data}).then(async function(response){
+          var result=await response.json();
+          if(!response.ok || result.status!=='success') throw new Error();
+          box.dataset.sent='true';
+          box.querySelector('.trial-form-done').focus();
+        }).catch(function(){
+          btn.innerHTML=buttonLabel;
+          status.textContent='We could not confirm your request. Verify again and retry.';
+          window.turnstile.reset(widget);
+        });
     });
   })();
 </script>
