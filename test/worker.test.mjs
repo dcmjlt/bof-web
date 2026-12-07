@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { handleTrial } from "../src/worker.js";
 
-const env = { BOF_TURNSTILE_SITE_KEY: "site", BOF_TURNSTILE_SECRET_KEY: "fixture", BOF_FORWARD_KEY: "fixture-key" };
+const env = { BOF_TURNSTILE_SITE_KEY: "site", BOF_TURNSTILE_SECRET_KEY: "fixture" };
 const good = { success: true, action: "bof_trial", hostname: "backofficefactory.com" };
 function run(extra = {}, check = good, e = env, upstream = 200) {
   const calls = [];
@@ -26,7 +26,6 @@ test("accepted, optional fields blank", async () => {
   assert.equal(res.status, 200);
   assert.equal((await res.json()).status, "success");
   const up = calls.find((c) => c.url.includes("user.dcm-inc.com"));
-  assert.equal(up.init.headers["x-bof-form-key"], "fixture-key");
   const sent = new URLSearchParams(up.init.body);
   for (const k of ["name", "business", "email", "website", "needs"]) assert.ok(sent.get(k));
 });

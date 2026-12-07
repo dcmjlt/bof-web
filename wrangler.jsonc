@@ -4,6 +4,6 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-06-19",
   "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/trial", "/api/trial/*"] },
-  // Public Turnstile site key. The secret key and BOF_FORWARD_KEY are Worker secrets.
+  // Public Turnstile site key. BOF_TURNSTILE_SECRET_KEY is a Worker secret.
   "vars": { "BOF_TURNSTILE_SITE_KEY": "0x4AAAAAAGj00ty7ek913vbV" }
 }

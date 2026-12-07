@@ -1,12 +1,11 @@
 // BOF-3: the trial form posts here (same origin). The Worker checks the
 // honeypot and the Turnstile token, then forwards the lead to the DCM mail
-// endpoint with a shared key. The edge blocks posts to that endpoint that do
-// not carry the key, so a script cannot bypass this check.
+// endpoint. A rule on dcm-inc.com blocks posts to that endpoint that do not
+// come from this Worker's zone, so a script cannot bypass this check.
 //
 // Settings on the bof-web Worker:
 //   BOF_TURNSTILE_SITE_KEY    plain var (wrangler.jsonc), public
 //   BOF_TURNSTILE_SECRET_KEY  secret
-//   BOF_FORWARD_KEY           secret, matched by the rule on dcm-inc.com
 // A missing setting fails closed: the form shows "verification unavailable".
 
 const UPSTREAM = "https://user.dcm-inc.com/backoffice_factory";
@@ -32,7 +31,7 @@ function validWebsite(value) {
 export async function handleTrial(request, env, http = fetch) {
   const url = new URL(request.url);
   if (url.pathname === "/api/trial/challenge" && request.method === "GET") {
-    if (!env.BOF_TURNSTILE_SITE_KEY || !env.BOF_TURNSTILE_SECRET_KEY || !env.BOF_FORWARD_KEY) return fail(503, "Service temporarily unavailable.");
+    if (!env.BOF_TURNSTILE_SITE_KEY || !env.BOF_TURNSTILE_SECRET_KEY) return fail(503, "Service temporarily unavailable.");
     return json(200, { siteKey: env.BOF_TURNSTILE_SITE_KEY });
   }
   if (url.pathname !== "/api/trial") return fail(404, "Not found.");
@@ -63,7 +62,7 @@ export async function handleTrial(request, env, http = fetch) {
 
   const token = data.get("cf-turnstile-response") || "";
   if (!token || token.length > 2048) return fail(422, "Complete the verification.");
-  if (!env.BOF_TURNSTILE_SECRET_KEY || !env.BOF_FORWARD_KEY) return fail(503, "Service temporarily unavailable.");
+  if (!env.BOF_TURNSTILE_SECRET_KEY) return fail(503, "Service temporarily unavailable.");
 
   let check;
   try {
@@ -86,7 +85,7 @@ export async function handleTrial(request, env, http = fetch) {
   try {
     const res = await http(UPSTREAM, {
       method: "POST",
-      headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json", "x-bof-form-key": env.BOF_FORWARD_KEY },
+      headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
       body: lead.toString(),
     });
     if (!res.ok) return fail(502, "Unable to confirm delivery.");
