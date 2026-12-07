@@ -1040,7 +1040,7 @@
       <div class="steps">
         <div class="step">
           <h3>Tell us what you need</h3>
-          <p>Just your name, email and website, and optionally what needs running.</p>
+          <p>Your name, business name and email. You can also share your website and what needs running.</p>
         </div>
         <div class="step">
           <h3>A quick kickoff call</h3>
@@ -1210,7 +1210,7 @@
         </div>
 
         <div class="trial-form" id="trial-form">
-          <form name="trial" method="POST" action="https://user.dcm-inc.com/backoffice_factory" novalidate>
+          <form name="trial" method="POST" action="/api/trial" novalidate>
             <div class="hp" aria-hidden="true" inert>
               <label>Do not fill this in
                 <input tabindex="-1" autocomplete="off" name="company-website"></label>
@@ -1244,10 +1244,10 @@
             </div>
 
             <div class="field">
-              <label for="website">Business website</label>
-              <input id="website" name="website" type="url" required autocomplete="url"
+              <label for="website">Business website (optional)</label>
+              <input id="website" name="website" type="url" autocomplete="url"
                      inputmode="url" aria-describedby="website-err"
-                     placeholder="yourbusiness.com">
+                     placeholder="https://yourbusiness.com">
               <p class="err" id="website-err" role="alert" hidden></p>
             </div>
 
@@ -1260,7 +1260,11 @@
                 placeholder="Bookkeeping, customer support, order processing. A sentence is plenty."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary">Submit request
+            <div id="trial-verification"></div>
+            <p id="trial-status" role="status"></p>
+            <button id="trial-retry" type="button" hidden>Prepare another attempt</button>
+            <noscript>Please enable JavaScript to verify and submit this request.</noscript>
+            <button type="submit" disabled class="btn btn-primary">Submit request
               <span aria-hidden="true">&rarr;</span></button>
             <p class="fineprint">We use this only to set up your trial and reply once. No
               lists, no spam. See our <a href="/privacy.html">privacy policy</a>.</p>
@@ -1396,8 +1400,7 @@
     });
 
     // Trial form: accessible inline validation + progressive-enhancement submit.
-    // No-JS users POST directly to https://user.dcm-inc.com/backoffice_factory,
-    // which returns an inline thank-you page. JS users get JSON + inline success.
+    // The form posts to /api/trial (src/worker.js), which verifies and forwards the lead.
     var box=document.getElementById('trial-form');
     var form=box.querySelector('form');
 
@@ -1417,8 +1420,16 @@
        ok:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());},
        msg:'Enter a valid email so we can reach you to schedule your call.'},
       {id:'website',
-       ok:function(v){return /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(v.trim());},
-       msg:'Enter your business website, for example yourbusiness.com'}
+       ok:function(value){
+         var v=value.trim();
+         if(!v) return true;
+         if(!/^https?:\/\/[^/]/i.test(v) || /[\s\\]/.test(v)) return false;
+         try {
+           var url=new URL(v);
+           return Boolean(url.hostname) && !url.username && !url.password;
+         } catch { return false; }
+       },
+       msg:'Enter one business URL starting with https:// or http://, or leave it blank.'}
     ];
     var submitted=false;
 
@@ -1445,8 +1456,50 @@
       });
     });
 
-    form.addEventListener('submit',function(e){
+    var button=form.querySelector('button[type=submit]');
+    var buttonLabel=button.innerHTML;
+    var status=document.getElementById('trial-status');
+    var widget;
+    var phase='idle';
+    var verified=false;
+    var retry=document.getElementById('trial-retry');
+    retry.addEventListener('click',function(){
+      if(phase!=='unknown') return;
+      phase='idle';
+      verified=false;
+      retry.hidden=true;
+      status.textContent='Verify again to submit another request.';
+      window.turnstile.reset(widget);
+    });
+    function verificationError(){
+      verified=false;
+      if(phase!=='idle') return;
+      button.disabled=true;
+      status.textContent='Verification unavailable. Reload this page to try again.';
+    }
+    fetch(form.action+'/challenge').then(function(response){
+      if(!response.ok) throw new Error();
+      return response.json();
+    }).then(function(config){
+      var script=document.createElement('script');
+      script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.onerror=verificationError;
+      script.onload=function(){
+        window.turnstile.ready(function(){
+          widget=window.turnstile.render('#trial-verification',{
+            sitekey:config.siteKey, action:'bof_trial',
+            callback:function(){if(phase==='idle'){verified=true;button.disabled=false;status.textContent='';}},
+            'expired-callback':function(){verified=false;button.disabled=true;},
+            'error-callback':verificationError
+          });
+        });
+      };
+      document.head.appendChild(script);
+    }).catch(verificationError);
+
+    form.addEventListener('submit',async function(e){
       e.preventDefault();
+      if(phase!=='idle' || !verified) return;
       submitted=true;
       var firstBad=null;
       rules.forEach(function(rule){
@@ -1459,34 +1512,36 @@
         return;
       }
       var data=new URLSearchParams(new FormData(form));
-      var btn=form.querySelector('button[type=submit]');
-      btn.disabled=true;
-      btn.innerHTML='<span class="btn-spinner" aria-hidden="true"></span><span>Sending&hellip;</span>';
-
-      // Show the confirmation exactly once, whether the network replies or the
-      // bad-wifi safety net below fires first.
-      var confirmed=false;
-      function confirmSent(){
-        if(confirmed) return;
-        confirmed=true;
-        box.dataset.sent='true';
-        var done=box.querySelector('.trial-form-done');
-        done.focus();
-        var smooth=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-        box.scrollIntoView({behavior:smooth?'smooth':'auto',block:'center'});
+      phase='sending';
+      verified=false;
+      button.disabled=true;
+      button.innerHTML='<span class="btn-spinner" aria-hidden="true"></span><span>Sending&hellip;</span>';
+      var controller=new AbortController();
+      var timer=setTimeout(function(){controller.abort();},15000);
+      try{
+        var response=await fetch(form.action,{method:'POST',signal:controller.signal,
+          headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body:data});
+        var result=await response.json();
+        if(controller.signal.aborted) throw new Error();
+        if(response.ok && result.status==='success'){
+          phase='sent';
+          box.dataset.sent='true';
+          box.querySelector('.trial-form-done').focus();
+        }else if(response.status>=400 && response.status<500 && result.status==='fail'){
+          phase='idle';
+          status.textContent='Your request was rejected. Check your details and verify again.';
+          window.turnstile.reset(widget);
+        }else{
+          throw new Error();
+        }
+      }catch{
+        phase='unknown';
+        status.textContent='Your request may have arrived. Check your inbox before trying again.';
+        retry.hidden=false;
+      }finally{
+        clearTimeout(timer);
+        button.innerHTML=buttonLabel;
       }
-      // Bad-wifi safety net: confirm within 15s even if the POST hasn't settled.
-      // The request is not aborted; it keeps sending in the background, so the
-      // lead still lands. Tune this one constant if needed.
-      var safety=setTimeout(confirmSent,15000);
-
-      // POST to https://user.dcm-inc.com/backoffice_factory
-      // Accept JSON so the function returns { ok: true } instead of HTML.
-      fetch('https://user.dcm-inc.com/backoffice_factory',{method:'POST',
-        headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},
-        body:data})
-        .catch(function(){/* still confirm; ops alarms on failed submit POST */})
-        .finally(function(){ clearTimeout(safety); confirmSent(); });
     });
   })();
 </script>

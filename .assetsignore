@@ -5,3 +5,5 @@ scripts
 README.md
 wrangler.jsonc
 .gitignore
+src
+test
