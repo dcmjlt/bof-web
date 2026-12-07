@@ -1210,7 +1210,7 @@
         </div>
 
         <div class="trial-form" id="trial-form">
-          <form name="trial" method="POST" action="https://user.dcm-inc.com/backoffice_factory" novalidate>
+          <form name="trial" method="POST" action="/api/trial" novalidate>
             <div class="hp" aria-hidden="true" inert>
               <label>Do not fill this in
                 <input tabindex="-1" autocomplete="off" name="company-website"></label>
@@ -1400,8 +1400,7 @@
     });
 
     // Trial form: accessible inline validation + progressive-enhancement submit.
-    // No-JS users POST directly to https://user.dcm-inc.com/backoffice_factory,
-    // which returns an inline thank-you page. JS users get JSON + inline success.
+    // The form posts to /api/trial (src/worker.js), which verifies and forwards the lead.
     var box=document.getElementById('trial-form');
     var form=box.querySelector('form');
 
