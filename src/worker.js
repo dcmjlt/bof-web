@@ -19,13 +19,15 @@ const json = (status, body) => new Response(JSON.stringify(body), {
 });
 const fail = (status, msg) => json(status, { status: "fail", msg });
 
-function validWebsite(value) {
-  if (!value) return true;
-  if (!/^https?:\/\/[^/]/i.test(value) || /[\s\\]/.test(value)) return false;
+// Returns "" when blank, the full URL when valid (https:// is added if missing), null when invalid.
+function normalizeWebsite(value) {
+  if (!value) return "";
+  if (/[\s\\]/.test(value)) return null;
+  const full = /^https?:\/\//i.test(value) ? value : "https://" + value;
   try {
-    const url = new URL(value);
-    return Boolean(url.hostname) && !url.username && !url.password;
-  } catch { return false; }
+    const url = new URL(full);
+    return /^[^.]+(\.[^.]+)+$/.test(url.hostname) && !url.username && !url.password ? full : null;
+  } catch { return null; }
 }
 
 export async function handleTrial(request, env, http = fetch) {
@@ -53,10 +55,11 @@ export async function handleTrial(request, env, http = fetch) {
     if (values.length > 1 || value.length > max || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value)) return fail(422, "Invalid form field.");
     fields[key] = value.trim();
   }
-  const { name, business, email, website } = fields;
+  const { name, business, email } = fields;
+  const website = normalizeWebsite(fields.website);
   // Name and business go into the notification subject and greeting: one line, no links.
   const plain = (v) => v.length >= 2 && !/[\r\n]|:\/\/|www\./i.test(v);
-  if (!plain(name) || !plain(business) || !EMAIL.test(email) || !validWebsite(website)) {
+  if (!plain(name) || !plain(business) || !EMAIL.test(email) || website === null) {
     return fail(422, "Check your contact details and website.");
   }
 
