@@ -1485,14 +1485,15 @@
       script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       script.onerror=verificationError;
       script.onload=function(){
-        window.turnstile.ready(function(){
+        // The script is injected (async), so turnstile.ready() throws. onload means it is ready.
+        try{
           widget=window.turnstile.render('#trial-verification',{
             sitekey:config.siteKey, action:'bof_trial',
             callback:function(){if(phase==='idle'){verified=true;button.disabled=false;status.textContent='';}},
             'expired-callback':function(){verified=false;button.disabled=true;},
             'error-callback':verificationError
           });
-        });
+        }catch(e){verificationError();}
       };
       document.head.appendChild(script);
     }).catch(verificationError);
