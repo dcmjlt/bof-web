@@ -1245,9 +1245,9 @@
 
             <div class="field">
               <label for="website">Business website (optional)</label>
-              <input id="website" name="website" type="url" autocomplete="url"
-                     inputmode="url" aria-describedby="website-err"
-                     placeholder="https://yourbusiness.com">
+              <input id="website" name="website" type="text" autocomplete="url"
+                     inputmode="url" autocapitalize="none" aria-describedby="website-err"
+                     placeholder="yourbusiness.com">
               <p class="err" id="website-err" role="alert" hidden></p>
             </div>
 
@@ -1423,13 +1423,14 @@
        ok:function(value){
          var v=value.trim();
          if(!v) return true;
-         if(!/^https?:\/\/[^/]/i.test(v) || /[\s\\]/.test(v)) return false;
+         if(/[\s\\]/.test(v)) return false;
+         if(!/^https?:\/\//i.test(v)) v='https://'+v;
          try {
            var url=new URL(v);
-           return Boolean(url.hostname) && !url.username && !url.password;
+           return /^[^.]+(\.[^.]+)+$/.test(url.hostname) && !url.username && !url.password;
          } catch { return false; }
        },
-       msg:'Enter one business URL starting with https:// or http://, or leave it blank.'}
+       msg:'Enter your business website, for example yourbusiness.com, or leave it blank.'}
     ];
     var submitted=false;
 

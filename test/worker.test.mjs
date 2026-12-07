@@ -30,6 +30,13 @@ test("accepted, optional fields blank", async () => {
   for (const k of ["name", "business", "email", "website", "needs"]) assert.ok(sent.get(k));
 });
 test("accepted with website", async () => assert.equal((await run({ website: "https://example.org", needs: "Bookkeeping" })).res.status, 200));
+test("website without https is accepted and completed", async () => {
+  const { res, calls } = await run({ website: "yourbusiness.com" });
+  assert.equal(res.status, 200);
+  const sent = new URLSearchParams(calls.find((c) => c.url.includes("user.dcm-inc.com")).init.body);
+  assert.equal(sent.get("website"), "https://yourbusiness.com");
+});
+for (const bad of ["not a site", "nodot", "a b.com"]) test("bad website " + bad, async () => assert.equal((await run({ website: bad })).res.status, 422));
 test("upstream failure is reported", async () => assert.equal((await run({}, good, env, 500)).res.status, 502));
 test("missing settings fail closed", async () => {
   assert.equal((await run({}, good, { BOF_TURNSTILE_SITE_KEY: "site" })).res.status, 503);
